@@ -1,4 +1,3 @@
-import { ActualTimeline } from "../components/ActualTimeline";
 import { useSearchParams } from "react-router-dom";
 import { selectedTripDay } from "../utils/selectedTripDay";
 import { useState } from "react";
@@ -42,8 +41,6 @@ export function Transport() {
         <p>每天一張交通小抄，沿著風景慢慢走。</p>
       </div>
       <TrainDayPicker selected={day} onSelect={setDay} />
-      <ActualTimeline day={day} />
-      <details className="paper-card"><summary>查看當初交通規劃、示意圖與訂位資料</summary>
       <section className="daily-route-map paper-card">
         <h2>{selected.title}</h2>
         {day === 5 && <p className="note">HARUKA 33號・已訂位<br />14:00–15:20｜8號車・10C／10D</p>}
@@ -140,7 +137,6 @@ export function Transport() {
             </a>
           </p>
         ))}
-      </details>
       </details>
       {zoom && (
         <div

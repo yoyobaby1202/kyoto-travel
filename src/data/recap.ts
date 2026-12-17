@@ -1,2 +1,2 @@
-/** Set this URL and redeploy to share the same film with both travelers. */
-export const recapVideoUrl = "";
+/** Shared trip film for all visitors. */
+export const recapVideoUrl = "https://youtu.be/AHQU3Pn2cyw";

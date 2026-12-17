@@ -1,3 +1,5 @@
+import { ActualTimeline } from "../components/ActualTimeline";
+import { actualDayTitles, actualJourney } from "../data/actualJourney";
 import { useSearchParams } from "react-router-dom";
 import { Download, AlertCircle, Bus } from "lucide-react";
 import { dayPalette as palette } from "../data/dayPalette";
@@ -40,10 +42,12 @@ export function Itinerary() {
           <small>
             Day {id} · {day.ja}
           </small>
-          <h2>{day.title}</h2>
-          <p>{day.subtitle}</p>
+          <h2>{actualDayTitles[id-1]}</h2>
+          <p>一起走過的京都，收藏實際旅程。</p>
         </div>
       </div>
+      <ActualTimeline day={id} />
+      <details className="paper-card"><summary>查看當初規劃與訂位資料</summary>
       <div className="timeline-toolbar">
         <span>
           {day.events.filter((e) => completed[e.id]).length}/
@@ -62,6 +66,7 @@ export function Itinerary() {
               version: 2,
               day: id,
               date: day.date,
+              actualVisits: actualJourney.filter(stop => stop.day === id),
               events: day.events,
               completed,
             })
@@ -142,6 +147,7 @@ export function Itinerary() {
           {error}
         </p>
       )}
+      </details>
       <p className="md-day-note">
         日本時間 · 桃園起飛與抵達桃園另標台灣時間
         <br />
